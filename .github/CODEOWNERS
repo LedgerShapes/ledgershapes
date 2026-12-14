@@ -1,0 +1,4 @@
+# The public adapter API and the corpus schema change what outside teams depend on.
+# Changes there need the CTO's review.
+/pkg/adapter/     @LedgerShapes/cto
+/corpus/schema/   @LedgerShapes/cto

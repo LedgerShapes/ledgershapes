@@ -1,0 +1,18 @@
+# Build output
+/bin/
+target/
+
+# Dependencies
+node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Throwaway spike output
+spike/out/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

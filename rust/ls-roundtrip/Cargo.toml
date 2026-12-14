@@ -1,0 +1,10 @@
+[package]
+name = "ls-roundtrip"
+version = "0.0.0"
+description = "Decode LedgerCloseMeta files with rs-stellar-xdr and check that they re-encode to the same bytes"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
