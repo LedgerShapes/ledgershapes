@@ -1,0 +1,67 @@
+{
+  "schema": "ledgershapes/entry/v0",
+  "id": "addr-signed-payload-signer-testnet",
+  "title": "The testnet SetOptions from wallet-backend PR 729 that adds a signed-payload signer",
+  "status": "active",
+  "family": "address",
+  "kind": "ledger",
+  "caps": [
+    "CAP-0040"
+  ],
+  "seps": [
+    "SEP-0023"
+  ],
+  "protocol": {
+    "introduced": 19,
+    "captured": 28
+  },
+  "source": {
+    "type": "testnet",
+    "synthetic": false,
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "captured_at": "2026-12-15"
+  },
+  "ledgers": {
+    "first": 4437357,
+    "last": 4437357,
+    "focus": 4437357,
+    "files": [
+      {
+        "seq": 4437357,
+        "path": "ledgers/04437357.xdr",
+        "sha256": "582e694b96bf69f894763909a1b058c1a2523d5634f2e0947393cee9765f4e0e"
+      }
+    ]
+  },
+  "expect": {
+    "facts": [
+      {
+        "kind": "tx",
+        "ledger": 4437357,
+        "tx_hash": "d9f78749cd01297cd5f22c7f2c798c9eec93d56f399e1c4cc2f8977ca52b9fed",
+        "successful": true,
+        "source": "GBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSBB7B"
+      },
+      {
+        "kind": "participant",
+        "ledger": 4437357,
+        "tx_hash": "d9f78749cd01297cd5f22c7f2c798c9eec93d56f399e1c4cc2f8977ca52b9fed",
+        "address": "GBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSBB7B"
+      },
+      {
+        "kind": "signer",
+        "ledger": 4437357,
+        "tx_hash": "d9f78749cd01297cd5f22c7f2c798c9eec93d56f399e1c4cc2f8977ca52b9fed",
+        "account": "GBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSBB7B",
+        "key": "PBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSAAAAAAB55LN6AANMS",
+        "weight": 1,
+        "change": "added"
+      }
+    ]
+  },
+  "why": "A signed-payload signer key is 40 to 100 bytes. Here the signer is built on the account's own key, so code that reduces a P signer to its G key collides with the master key.",
+  "sightings": [
+    "https://github.com/stellar/wallet-backend/pull/729"
+  ],
+  "guide": "guide/addresses.md#signed-payload-signers"
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "ledgershapes/entry/v0",
+  "id": "addr-muxed-source-extend-ttl",
+  "title": "ExtendFootprintTtl whose operation source is the muxed form of the transaction source",
+  "status": "active",
+  "family": "address",
+  "kind": "ledger",
+  "caps": [
+    "CAP-0027"
+  ],
+  "seps": [
+    "SEP-0023"
+  ],
+  "protocol": {
+    "introduced": 20,
+    "captured": 30
+  },
+  "source": {
+    "type": "local",
+    "synthetic": false,
+    "network_passphrase": "Standalone Network ; February 2017",
+    "generator": "muxed-ttl",
+    "core_version": "v30.0.0",
+    "captured_at": "2026-12-15"
+  },
+  "ledgers": {
+    "first": 411,
+    "last": 413,
+    "focus": 413,
+    "files": [
+      {
+        "seq": 411,
+        "path": "ledgers/00000411.xdr",
+        "sha256": "8bacf520862578d6d54a5cbf5a63794ebf7452deaf5d5d963325f64791bd8c27"
+      },
+      {
+        "seq": 412,
+        "path": "ledgers/00000412.xdr",
+        "sha256": "7a6c7bd48ccb59c3837cca1f60a7574bde9b67b08f9d299ddc4ba5522ebb01d6"
+      },
+      {
+        "seq": 413,
+        "path": "ledgers/00000413.xdr",
+        "sha256": "67a95e4a77483e899d56444b1f038087cd89a89384f0b49b17dcccacea567372"
+      }
+    ]
+  },
+  "expect": {
+    "facts": [
+      {
+        "kind": "tx",
+        "ledger": 413,
+        "tx_hash": "6d16f87b854347b4a4de7a0c02e3a8cd792205171ea5a25b3e9caa57151ef7a8",
+        "successful": true,
+        "source": "GAA5MD7KWMTTQLQC4CWK2L54DDDWGACLLKGBT5GM52YYP6CUEEFT2S5R"
+      },
+      {
+        "kind": "participant",
+        "ledger": 413,
+        "tx_hash": "6d16f87b854347b4a4de7a0c02e3a8cd792205171ea5a25b3e9caa57151ef7a8",
+        "address": "GAA5MD7KWMTTQLQC4CWK2L54DDDWGACLLKGBT5GM52YYP6CUEEFT2S5R"
+      },
+      {
+        "kind": "muxed",
+        "ledger": 413,
+        "tx_hash": "6d16f87b854347b4a4de7a0c02e3a8cd792205171ea5a25b3e9caa57151ef7a8",
+        "address": "MAA5MD7KWMTTQLQC4CWK2L54DDDWGACLLKGBT5GM52YYP6CUEEFT2AAAAAAAAAAQSIBAQ",
+        "role": "op_source",
+        "op_index": 0,
+        "base": "GAA5MD7KWMTTQLQC4CWK2L54DDDWGACLLKGBT5GM52YYP6CUEEFT2S5R",
+        "id": "4242"
+      }
+    ]
+  },
+  "why": "The transaction source G and the operation source M are one account. A reader that stores both forms writes the same participant twice.",
+  "sightings": [
+    "https://github.com/stellar/wallet-backend/pull/753"
+  ],
+  "guide": "guide/addresses.md#muxed-accounts"
+}

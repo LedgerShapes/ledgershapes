@@ -1,0 +1,74 @@
+{
+  "schema": "ledgershapes/entry/v0",
+  "id": "addr-signed-payload-signer-add-p32",
+  "title": "SetOptions adds a signed-payload signer with a 32-byte payload",
+  "status": "active",
+  "family": "address",
+  "kind": "ledger",
+  "caps": [
+    "CAP-0040"
+  ],
+  "seps": [
+    "SEP-0023"
+  ],
+  "protocol": {
+    "introduced": 19,
+    "captured": 30
+  },
+  "source": {
+    "type": "local",
+    "synthetic": false,
+    "network_passphrase": "Standalone Network ; February 2017",
+    "generator": "signed-payload",
+    "core_version": "v30.0.0",
+    "captured_at": "2026-12-15"
+  },
+  "ledgers": {
+    "first": 373,
+    "last": 374,
+    "focus": 374,
+    "files": [
+      {
+        "seq": 373,
+        "path": "ledgers/00000373.xdr",
+        "sha256": "43bba177cc0aa8c6fb07a281e0f3756bf39311ea69d9a7e7ffb971b294910d4b"
+      },
+      {
+        "seq": 374,
+        "path": "ledgers/00000374.xdr",
+        "sha256": "0a4b35dd1e8238bb72ea14168e42bdf7061a30443f7326f7b079f8cd324aa729"
+      }
+    ]
+  },
+  "expect": {
+    "facts": [
+      {
+        "kind": "tx",
+        "ledger": 374,
+        "tx_hash": "e044bca5b782e98b53e8c27f5a72c8bcfed340e09a0840088733bcf04a692acd",
+        "successful": true,
+        "source": "GBZK6ZLZN3HSKJYQ6SFCKWC365KWGKAUCXUFF3NGBIK2WSRCCHUWFG5X"
+      },
+      {
+        "kind": "participant",
+        "ledger": 374,
+        "tx_hash": "e044bca5b782e98b53e8c27f5a72c8bcfed340e09a0840088733bcf04a692acd",
+        "address": "GBZK6ZLZN3HSKJYQ6SFCKWC365KWGKAUCXUFF3NGBIK2WSRCCHUWFG5X"
+      },
+      {
+        "kind": "signer",
+        "ledger": 374,
+        "tx_hash": "e044bca5b782e98b53e8c27f5a72c8bcfed340e09a0840088733bcf04a692acd",
+        "account": "GBZK6ZLZN3HSKJYQ6SFCKWC365KWGKAUCXUFF3NGBIK2WSRCCHUWFG5X",
+        "key": "PC6MV453LAMUE7WFTFV233JRC2E5VPDRRL43M2EW5BGWHAPCEGHFMAAAAAQGYZLEM5SXE43IMFYGK4ZNONUWO3TFMQWXAYLZNRXWCZBNOAZTEIPHSY",
+        "weight": 1,
+        "change": "added"
+      }
+    ]
+  },
+  "why": "A signed-payload signer key is 40 to 100 bytes. Code that assumes every signer key is 32 bytes fails or truncates.",
+  "sightings": [
+    "https://github.com/stellar/wallet-backend/pull/729"
+  ],
+  "guide": "guide/addresses.md#signed-payload-signers"
+}
