@@ -79,7 +79,7 @@ type expect struct {
 }
 
 // fact is one expected fact (manifest-spec §4.1). Only the fields of its kind
-// are set. 64-bit integers are decimal strings (D-13).
+// are set. 64-bit integers are decimal strings.
 type fact struct {
 	Kind       string `json:"kind"`
 	Ledger     uint32 `json:"ledger"`

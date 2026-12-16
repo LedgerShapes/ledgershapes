@@ -2,14 +2,18 @@
 # Start a local Stellar network (stellar-core, Stellar RPC, friendbot) for the spike and
 # print what the notes must record: the image digest and the protocol version.
 #
-# Usage: spike/quickstart.sh [start|stop]
+# Usage: [PROTOCOL=<n>] spike/quickstart.sh [start|stop]
 # The network is local only. Its passphrase is "Standalone Network ; February 2017".
+# PROTOCOL upgrades the network to that protocol instead of the image default. Use it to
+# capture ledgers an older reader can decode (wallet-backend's Go SDK v0.7.3 cannot decode
+# protocol 30 headers).
 set -euo pipefail
 
 # Pinned by digest (Sprint 0 spike, 2026-12-15). Change it on purpose only.
 IMAGE="stellar/quickstart@sha256:fcf2846f875e21226f3913dd0ef8baf8ab9db89047dc2c65b971837f4423e201"
 NAME="ls-quickstart"
 PORT="${LS_QUICKSTART_PORT:-8000}"
+PROTOCOL="${PROTOCOL:-}"
 RPC="http://localhost:${PORT}/rpc"
 
 rpc() {
@@ -25,7 +29,8 @@ friendbot_ready() {
 
 start() {
   if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
-    docker run -d --rm --name "$NAME" -p "${PORT}:8000" "$IMAGE" --local --enable core,rpc >/dev/null
+    docker run -d --rm --name "$NAME" -p "${PORT}:8000" "$IMAGE" --local --enable core,rpc \
+      ${PROTOCOL:+--protocol-version "$PROTOCOL"} >/dev/null
   fi
   echo "waiting for RPC and friendbot at localhost:${PORT} ..." >&2
   for _ in $(seq 1 120); do

@@ -39,7 +39,7 @@ type shape struct {
 }
 
 // produced is what a shape did. Facts are built from the shape's own inputs,
-// never by decoding the captured ledger (D-12). verify then checks the captured
+// never by decoding the captured ledger. verify then checks the captured
 // focus ledger really holds the pattern.
 type produced struct {
 	first, focus uint32
