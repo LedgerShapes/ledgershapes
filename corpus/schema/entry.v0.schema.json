@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LedgerShapes/ledgershapes/corpus/schema/entry.v0.schema.json",
+  "title": "LedgerShapes corpus entry v0",
+  "description": "Placeholder. Only the schema identifier is checked until the full entry format is added.",
+  "type": "object",
+  "required": ["schema"],
+  "properties": {
+    "schema": { "const": "ledgershapes/entry/v0" }
+  }
+}
