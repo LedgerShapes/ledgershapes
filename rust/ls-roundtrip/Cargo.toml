@@ -8,3 +8,5 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+# Exact pin: the round trip must use the same XDR definitions on every run.
+stellar-xdr = "=30.0.0"
