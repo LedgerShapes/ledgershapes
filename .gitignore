@@ -2,6 +2,9 @@
 /bin/
 target/
 
+# Spike replay logs
+/spike/replay-out/
+
 # Dependencies
 node_modules/
 

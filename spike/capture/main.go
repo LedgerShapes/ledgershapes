@@ -1,4 +1,4 @@
-// Command capture is throwaway Sprint 0 spike code (issue F2). It produces rare
+// Command capture is throwaway Sprint 0 spike code. It produces rare
 // ledger shapes, captures their LedgerCloseMeta, checks them, and writes a draft
 // corpus entry for each under spike/out/<entry-id>/.
 //

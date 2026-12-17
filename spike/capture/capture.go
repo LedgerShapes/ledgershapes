@@ -81,7 +81,7 @@ var testnetMeta = entryMeta{
 	Guide:      "guide/addresses.md#signed-payload-signers",
 }
 
-// captureTestnet reads testnet ledger 4437357 (Q-7). No key is loaded and
+// captureTestnet reads testnet ledger 4437357. No key is loaded and
 // nothing is sent. It first tries public RPC, then the public data lake.
 func captureTestnet(ctx context.Context, cfg config) error {
 	if err := ensureNew(cfg.outDir, testnetMeta.ID); err != nil {
