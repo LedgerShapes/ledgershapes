@@ -1,3 +1,5 @@
+# Config format v2. The golangci-lint binary version is pinned in the Makefile
+# (GOLANGCI_LINT_VERSION) and installed by `make lint`.
 version: "2"
 
 run:

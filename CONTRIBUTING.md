@@ -3,8 +3,10 @@
 ## Before you start
 
 1. Install Go (version in `go.mod`), Rust through rustup (version in `rust-toolchain.toml`,
-   installed automatically), Docker with Compose v2, and `golangci-lint` v2.
-2. `make build test lint` must pass before you open a pull request.
+   installed automatically), make, and Docker with Compose v2.
+2. `make build test lint validate` must pass before you open a pull request. CI runs the
+   same targets. `make lint` installs the pinned golangci-lint into `bin/` on first use.
+3. `make help` lists every target.
 
 ## Branches, commits, pull requests
 

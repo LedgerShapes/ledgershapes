@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"runtime/debug"
+	"strings"
 )
 
 // version is set at build time with -ldflags "-X main.version=<tag>".
@@ -93,12 +94,14 @@ func run(args []string, stdout, stderr io.Writer) int {
 // errUsage marks a flag parsing error that the flag package already printed.
 var errUsage = errors.New("usage error")
 
-// newFlagSet returns a flag set for a subcommand that writes its help to stderr.
-func newFlagSet(name, summary string, stderr io.Writer) *flag.FlagSet {
+// newFlagSet returns a flag set for a subcommand that writes its help to
+// stderr. operands describes the positional arguments, for example "[dir]".
+func newFlagSet(name, summary, operands string, stderr io.Writer) *flag.FlagSet {
 	fs := flag.NewFlagSet("ledgershapes "+name, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, "%s\n\nUsage: ledgershapes %s [flags]\n\nFlags:\n", summary, name)
+		usageLine := strings.TrimSpace("ledgershapes " + name + " [flags] " + operands)
+		fmt.Fprintf(stderr, "%s\n\nUsage: %s\n\nFlags:\n", summary, usageLine)
 		fs.PrintDefaults()
 	}
 	return fs

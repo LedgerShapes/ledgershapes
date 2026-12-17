@@ -1,0 +1,21 @@
+name: setup
+description: Install the pinned Go and Rust toolchains and restore their caches.
+
+runs:
+  using: composite
+  steps:
+    # Go version comes from go.mod. Caches the module and build caches, keyed on go.sum.
+    - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+      with:
+        go-version-file: go.mod
+
+    # Rust version comes from rust-toolchain.toml; rustup installs it on first use.
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: |
+          ~/.cargo/registry/index
+          ~/.cargo/registry/cache
+          ~/.cargo/git/db
+          rust/target
+        key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'rust/Cargo.lock') }}
+        restore-keys: cargo-${{ runner.os }}-
